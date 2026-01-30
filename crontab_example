@@ -1,0 +1,40 @@
+#!/bin/bash
+
+# Example crontab file with various scenarios
+# This file demonstrates different types of cron jobs for testing
+
+# Valid cron job - standard format
+0 * * * * /usr/bin/backup /tmp/backup.log
+
+# Standard cron job with comment
+0 0 * * * /usr/bin/weekly_report --email=admin@example.com
+
+# Cron job with redirect (potentially valid)
+*/10 * * * * /usr/local/bin/check.sh > /dev/null 2>&1
+
+# Special schedule - daily
+@daily /usr/local/bin/daily_cleanup --force
+
+# Comment only - should be skipped
+# Comment only job
+
+# Invalid cron expression - needs fixing
+* * * * /bin/bash -c "echo 'job with pipeline' && echo 'still running'" || echo "failed"
+
+# Potentially insecure - rsync without SSH
+*/5 * * * * /usr/bin/rsync -avz /backup/ user@remote:/backup/
+
+# Email command with destination
+@monthly /usr/bin/health_check --destination=admin@example.com
+
+# SSH key scanning - potentially external
+*/30 * * * * ssh-keyscan -H example.com >> ~/.ssh/known_hosts
+
+# Ping command - potentially external
+0 * * * * /usr/bin/ping -c 1 example.com > /dev/null
+
+# Reboot schedule
+@reboot /usr/local/bin/init_system --force
+
+# Email command without destination (issue)
+* * * * * /usr/local/bin/mail -s "test" test@example.com

@@ -1,0 +1,18 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+MAILTO=""
+
+
+0 * * * * /usr/bin/backup /tmp/backup.log
+0 0 * * 0 /usr/bin/weekly_report --email=admin@example.com
+*/10 * * * * /usr/local/bin/check.sh > /dev/null 2>&1
+@daily /usr/local/bin/daily_cleanup --force
+# Comment only job
+* * * * * echo "test"
+0 0 * * * /bin/bash -c "echo 'job with pipeline' && echo 'still running'" || echo "failed"
+*/5 * * * * /usr/bin/rsync -avz /backup/ user@remote:/backup/
+@monthly /usr/bin/health_check --destination=admin@example.com
+*/30 * * * * ssh-keyscan -H example.com >> ~/.ssh/known_hosts
+0 * * * * /usr/bin/ping -c 1 example.com > /dev/null
+@reboot /usr/local/bin/init_system --force
+* * * * * /usr/local/bin/mail -s "test" test@example.com
